@@ -29,6 +29,30 @@ CREATE TABLE Routenbauer (
 );
 GO
 
+create table Mitglied (
+  MitgliedId integer identity(1, 1),
+  Vorname varchar(50) not null,
+  Nachname varchar(50) not null,
+  Email varchar(100),
+  Eintritt date,
+  primary key (MitgliedId)
+);
+
+create table Route (
+  RouteId integer identity(1, 1),
+  Bez varchar(50) not null,
+  Schwierigkeit varchar(5),
+  Laenge decimal(5, 2),
+  Aktiv bit not null default 1,
+  fk_SektorId integer not null,
+  fk_RoutenbauerId integer,
+  primary key (RouteId),
+  foreign key (fk_SektorId) references Sektor (SektorId),
+  foreign key (fk_RoutenbauerId) references Routenbauer (RoutenbauerId)
+);
+go
+
+
 CREATE TABLE Begehung (
     BegehungID  INT IDENTITY(1,1) PRIMARY KEY,
     MitgliedID  INT      NOT NULL,
@@ -51,4 +75,5 @@ CREATE TABLE Bewertung (
     FOREIGN KEY (MitgliedID) REFERENCES Mitglied(MitgliedID)
 );
 GO
+
 
