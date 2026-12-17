@@ -29,28 +29,27 @@ CREATE TABLE Routenbauer (
 );
 GO
 
-create table Mitglied (
-  MitgliedId integer identity(1, 1),
-  Vorname varchar(50) not null,
-  Nachname varchar(50) not null,
-  Email varchar(100),
-  Eintritt date,
-  primary key (MitgliedId)
+CREATE TABLE Mitglied (
+    MitgliedID   INT IDENTITY(1,1) PRIMARY KEY,
+    Vorname      VARCHAR(50) NOT NULL,
+    Nachname     VARCHAR(50) NOT NULL,
+    Geburtsdatum DATE,
+    HatAbo       BIT NOT NULL DEFAULT 0
 );
+GO
 
-create table Route (
-  RouteId integer identity(1, 1),
-  Bez varchar(50) not null,
-  Schwierigkeit varchar(5),
-  Laenge decimal(5, 2),
-  Aktiv bit not null default 1,
-  fk_SektorId integer not null,
-  fk_RoutenbauerId integer,
-  primary key (RouteId),
-  foreign key (fk_SektorId) references Sektor (SektorId),
-  foreign key (fk_RoutenbauerId) references Routenbauer (RoutenbauerId)
+CREATE TABLE Route (
+    RouteID       INT IDENTITY(1,1) PRIMARY KEY,
+    Name          VARCHAR(80) NOT NULL,
+    Schwierigkeit VARCHAR(5),
+    ErstelltAm    DATE NOT NULL,
+    Aktiv         BIT NOT NULL DEFAULT 1,
+    SektorID      INT NOT NULL,
+    RoutenbauerID INT,
+    FOREIGN KEY (SektorID)      REFERENCES Sektor(SektorID),
+    FOREIGN KEY (RoutenbauerID) REFERENCES Routenbauer(RoutenbauerID)
 );
-go
+GO
 
 
 CREATE TABLE Begehung (
